@@ -9,14 +9,13 @@ Static HTML and CSS, no build step, no JavaScript on the page, no trackers.
 
 | Path | Role |
 |---|---|
-| `index.html` | The whole site: hero + term sheet, thesis, projects, experience, skills, contact. JSON-LD (ProfilePage, Person, Thesis) in `<head>` |
-| `assets/css/tokens.css` | Design tokens: palette (contrast ratios noted), type scale, spacing, self-hosted `@font-face` |
-| `assets/css/site.css` | Layout and components, mobile-first breakpoints at 420 / 520 / 760 / 860 / 900 px |
-| `assets/fonts/` | Newsreader (variable) and IBM Plex Mono, SIL OFL 1.1 — licences alongside |
-| `assets/img/` | Figures (WebP), `og-card.png` (1200×630 social card), `apple-touch-icon.png` |
+| `index.html` | The whole site: results ticker, hero + profile panel, thesis, project blotter, experience, interests, contact. JSON-LD (ProfilePage, Person, Thesis) in `<head>` |
+| `assets/css/desk.css` | Tokens (palette with contrast ratios), self-hosted `@font-face`, layout and components; breakpoints 420 / 640 / 860 / 1000 px |
+| `assets/fonts/` | IBM Plex Sans and JetBrains Mono, SIL OFL 1.1 — licences alongside |
+| `assets/img/` | Figures (WebP), interests photos (Spinoza *Ethica* 1677, public domain; Riemann portrait, Smithsonian, no known restrictions — both via Wikimedia Commons), `og-card.png`, `apple-touch-icon.png` |
 | `assets/docs/Reda_Mikou_CV.pdf` | Downloadable CV |
 | `404.html`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `.nojekyll` | GitHub Pages plumbing |
-| `tools/` | Dev-only: `check.mjs` (QA), `og-card.html` (social card source), `touch-icon.mjs` |
+| `tools/` | Dev-only: `check.mjs` (QA), `og-card.html` + `og-card.mjs` (social card), `touch-icon.mjs` |
 
 ## Preview and checks
 
@@ -30,10 +29,10 @@ Screenshots from the check land in `tools/out/` (git-ignored).
 
 ## Updating content
 
-- **New project**: add a row to the "Further work" table, or a `<article class="feature">` block with a figure (WebP, explicit `width`/`height`, descriptive `alt`).
+- **New project**: add a row to the blotter table (`ref`, name, description, status), or a `<article class="panel feature">` block with a figure (WebP, explicit `width`/`height`, descriptive `alt`).
+- **New interest**: copy an `<article class="panel card">` in `#interests`; credit the image source in its `figcaption.credit`.
 - **New CV**: replace `assets/docs/Reda_Mikou_CV.pdf` (keep the file name, links point to it) and update the size in the hero button.
-- **Social card**: edit `tools/og-card.html`, then
-  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --window-size=1200,630 --screenshot="$PWD/assets/img/og-card.png" "file://$PWD/tools/og-card.html"`.
+- **Social card**: edit `tools/og-card.html`, then `node tools/og-card.mjs`.
 - Bump `<lastmod>` in `sitemap.xml` and `dateModified` in the JSON-LD.
 
 ## Publishing

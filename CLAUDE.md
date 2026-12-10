@@ -1,10 +1,10 @@
 # Project instructions — redgainz.github.io
 
 ## Stack
-Static site: one `index.html` + two CSS files. No framework, no bundler, no page JavaScript. Keep it that way unless a feature truly needs JS.
+Static site: one `index.html` + one CSS file (`assets/css/desk.css`). No framework, no bundler, no page JavaScript. Keep it that way unless a feature truly needs JS.
 
 ## Design direction (keep consistent)
-"Research note / term sheet": paper background, ink text, one structural blue (`--accent`), one vermilion (`--signal`) reserved for key figures and section numbers. Newsreader for text and headings, IBM Plex Mono for labels, figures, dates. Rules (borders) instead of cards; no gradients, no rounded cards. All colours come from `assets/css/tokens.css`.
+"Night desk": dark background (`--bg`), amber (`--amber`) for key figures and section tags, green (`--up`) for live/validated states, cyan for links. IBM Plex Sans for text, JetBrains Mono for labels, figures, refs and dates. Panels with 1 px borders and 4–6 px radius; projects shown as a blotter table. The results ticker must keep its pause control (WCAG 2.2.2). Light-background figures are shown with the `invert + hue-rotate` filter. All colours live in `:root` of `assets/css/desk.css`.
 
 ## Content rules
 - English, factual, sourced from the CV and project READMEs. Never invent results; simulated or backtest results must say so.

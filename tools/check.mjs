@@ -30,7 +30,10 @@ try {
       return { scroll: document.documentElement.scrollWidth, vw, wide: wide.slice(0, 5) };
     });
     if (overflow.scroll > overflow.vw) failures.push(`overflow @${width}: ${JSON.stringify(overflow)}`);
-    await page.screenshot({ path: `tools/out/page-${width}.png`, fullPage: true });
+    await page.evaluate(async () => {
+      for (const img of document.images) { img.loading = 'eager'; await img.decode().catch(() => {}); }
+    });
+    await page.screenshot({ path: `tools/out/page-${width}.png`, fullPage: true, animations: 'disabled' });
 
     if (width === 375 || width === 1440) {
       await page.addScriptTag({ content: axeSource });
