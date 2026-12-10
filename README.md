@@ -13,7 +13,7 @@ Static HTML and CSS, no build step, no JavaScript on the page, no trackers.
 | `hobbies.html` | Separate "Hobbies" tab: Spinoza, Riemann, boxing, Elden Ring |
 | `assets/css/desk.css` | Tokens (palette with contrast ratios), self-hosted `@font-face`, layout and components; breakpoints 420 / 640 / 860 / 1000 px |
 | `assets/fonts/` | IBM Plex Sans and JetBrains Mono, SIL OFL 1.1 — licences alongside |
-| `assets/img/` | Figures (WebP), interests photos (Spinoza *Ethica* 1677, public domain; Riemann portrait, Smithsonian, no known restrictions — both via Wikimedia Commons), `og-card.png`, `apple-touch-icon.png` |
+| `assets/img/` | Figures (WebP), hobbies photos via Wikimedia Commons: Spinoza *Ethica* 1677 (public domain), Riemann portrait (Smithsonian, no known restrictions), Elden Ring cosplay at Dragon Con 2025 by Thomson200 (CC0), Ocarina of Time by Joshua Hurd (CC BY 2.0, credited in the hobbies footer), `og-card.png`, `apple-touch-icon.png` |
 | `assets/docs/Reda_Mikou_CV.pdf` | Downloadable CV |
 | `404.html`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `.nojekyll` | GitHub Pages plumbing |
 | `tools/` | Dev-only: `check.mjs` (QA), `og-card.html` + `og-card.mjs` (social card), `touch-icon.mjs` |
