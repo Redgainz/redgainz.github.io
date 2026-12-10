@@ -9,7 +9,8 @@ Static HTML and CSS, no build step, no JavaScript on the page, no trackers.
 
 | Path | Role |
 |---|---|
-| `index.html` | The whole site: results ticker, hero + profile panel, thesis, project blotter, experience, interests, contact. JSON-LD (ProfilePage, Person, Thesis) in `<head>` |
+| `index.html` | Main page: results ticker, hero + profile panel, thesis, project blotter, experience, contact. JSON-LD (ProfilePage, Person, Thesis) in `<head>` |
+| `hobbies.html` | Separate "Hobbies" tab: Spinoza, Riemann, boxing, Elden Ring |
 | `assets/css/desk.css` | Tokens (palette with contrast ratios), self-hosted `@font-face`, layout and components; breakpoints 420 / 640 / 860 / 1000 px |
 | `assets/fonts/` | IBM Plex Sans and JetBrains Mono, SIL OFL 1.1 — licences alongside |
 | `assets/img/` | Figures (WebP), interests photos (Spinoza *Ethica* 1677, public domain; Riemann portrait, Smithsonian, no known restrictions — both via Wikimedia Commons), `og-card.png`, `apple-touch-icon.png` |
@@ -30,7 +31,7 @@ Screenshots from the check land in `tools/out/` (git-ignored).
 ## Updating content
 
 - **New project**: add a row to the blotter table (`ref`, name, description, status), or a `<article class="panel feature">` block with a figure (WebP, explicit `width`/`height`, descriptive `alt`).
-- **New interest**: copy an `<article class="panel card">` in `#interests`; credit the image source in its `figcaption.credit`.
+- **New hobby**: copy an `<article class="panel card">` in `hobbies.html`; credit the image source in its `figcaption.credit`.
 - **New CV**: replace `assets/docs/Reda_Mikou_CV.pdf` (keep the file name, links point to it) and update the size in the hero button.
 - **Social card**: edit `tools/og-card.html`, then `node tools/og-card.mjs`.
 - Bump `<lastmod>` in `sitemap.xml` and `dateModified` in the JSON-LD.

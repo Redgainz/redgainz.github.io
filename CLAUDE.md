@@ -1,7 +1,7 @@
 # Project instructions — redgainz.github.io
 
 ## Stack
-Static site: one `index.html` + one CSS file (`assets/css/desk.css`). No framework, no bundler, no page JavaScript. Keep it that way unless a feature truly needs JS.
+Static site: two pages — `index.html` (CV, thesis, projects, experience, contact) and `hobbies.html` (off-desk interests) — sharing one CSS file (`assets/css/desk.css`). Keep the header, ticker and footer identical on both pages; mark the current tab with `aria-current="page"`. New pages go in `sitemap.xml` and in `PAGES` of `tools/check.mjs`. No framework, no bundler, no page JavaScript. Keep it that way unless a feature truly needs JS.
 
 ## Design direction (keep consistent)
 "Night desk": dark background (`--bg`), amber (`--amber`) for key figures and section tags, green (`--up`) for live/validated states, cyan for links. IBM Plex Sans for text, JetBrains Mono for labels, figures, refs and dates. Panels with 1 px borders and 4–6 px radius; projects shown as a blotter table. The results ticker must keep its pause control (WCAG 2.2.2). Light-background figures are shown with the `invert + hue-rotate` filter. All colours live in `:root` of `assets/css/desk.css`.

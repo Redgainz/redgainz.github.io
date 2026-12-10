@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 const PORT = 8765;
 const BASE = `http://127.0.0.1:${PORT}`;
 const WIDTHS = [320, 375, 768, 1024, 1440, 1920];
+const PAGES = [{ path: '/', name: 'home' }, { path: '/hobbies.html', name: 'hobbies' }];
 const CHROME = process.env.CHROME_PATH
   ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
@@ -19,9 +20,9 @@ mkdirSync('tools/out', { recursive: true });
 const failures = [];
 const browser = await chromium.launch({ executablePath: CHROME });
 try {
-  for (const width of WIDTHS) {
+  for (const { path: pagePath, name } of PAGES) for (const width of WIDTHS) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
-    await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+    await page.goto(`${BASE}${pagePath}`, { waitUntil: 'networkidle' });
     const overflow = await page.evaluate(() => {
       const vw = document.documentElement.clientWidth;
       const wide = [...document.querySelectorAll('body *')]
@@ -29,11 +30,11 @@ try {
         .map((el) => `${el.tagName.toLowerCase()}.${el.className}`.slice(0, 60));
       return { scroll: document.documentElement.scrollWidth, vw, wide: wide.slice(0, 5) };
     });
-    if (overflow.scroll > overflow.vw) failures.push(`overflow @${width}: ${JSON.stringify(overflow)}`);
+    if (overflow.scroll > overflow.vw) failures.push(`${name} overflow @${width}: ${JSON.stringify(overflow)}`);
     await page.evaluate(async () => {
       for (const img of document.images) { img.loading = 'eager'; await img.decode().catch(() => {}); }
     });
-    await page.screenshot({ path: `tools/out/page-${width}.png`, fullPage: true, animations: 'disabled' });
+    await page.screenshot({ path: `tools/out/${name}-${width}.png`, fullPage: true, animations: 'disabled' });
 
     if (width === 375 || width === 1440) {
       await page.addScriptTag({ content: axeSource });
@@ -41,9 +42,9 @@ try {
         runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] },
       }));
       for (const v of res.violations) {
-        failures.push(`axe @${width} [${v.impact}] ${v.id}: ${v.help} → ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`);
+        failures.push(`${name} axe @${width} [${v.impact}] ${v.id}: ${v.help} → ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`);
       }
-      console.log(`axe @${width}: ${res.violations.length} violations, ${res.passes.length} passes`);
+      console.log(`${name} axe @${width}: ${res.violations.length} violations, ${res.passes.length} passes`);
     }
 
     if (width === 1440) {
