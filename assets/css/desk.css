@@ -1,5 +1,5 @@
 /* "Night desk" direction: dark blotter, amber figures, mono labels.
-   Contrast vs --bg (#0b0d10): --ink 16.6:1 · --muted 7.4:1 · --amber 11.5:1 · --up 10.6:1 · --cyan 10.9:1 */
+   Contrast vs --bg (#0b0d10): --ink 16.1:1 · --muted 7.3:1 · --amber 11.1:1 · --up 10.4:1 · --cyan 10.6:1 (all ≥ 6.9:1 on --panel) */
 
 @font-face { font-family: "IBM Plex Sans"; src: url("../fonts/plex-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "IBM Plex Sans"; src: url("../fonts/plex-sans-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
