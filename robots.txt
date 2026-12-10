@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://redgainz.github.io/sitemap.xml

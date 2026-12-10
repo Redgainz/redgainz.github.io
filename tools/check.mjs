@@ -1,0 +1,81 @@
+// Site checks: overflow at standard widths, axe-core WCAG 2.2 AA, images, anchors, keyboard entry.
+// Usage: npm run check   (uses the locally installed Google Chrome, no browser download)
+import { chromium } from 'playwright-core';
+import { readFileSync, mkdirSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+
+const PORT = 8765;
+const BASE = `http://127.0.0.1:${PORT}`;
+const WIDTHS = [320, 375, 768, 1024, 1440, 1920];
+const CHROME = process.env.CHROME_PATH
+  ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+
+const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], { stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 800));
+mkdirSync('tools/out', { recursive: true });
+
+const failures = [];
+const browser = await chromium.launch({ executablePath: CHROME });
+try {
+  for (const width of WIDTHS) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+    await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+    const overflow = await page.evaluate(() => {
+      const vw = document.documentElement.clientWidth;
+      const wide = [...document.querySelectorAll('body *')]
+        .filter((el) => el.getBoundingClientRect().right > vw + 1)
+        .map((el) => `${el.tagName.toLowerCase()}.${el.className}`.slice(0, 60));
+      return { scroll: document.documentElement.scrollWidth, vw, wide: wide.slice(0, 5) };
+    });
+    if (overflow.scroll > overflow.vw) failures.push(`overflow @${width}: ${JSON.stringify(overflow)}`);
+    await page.screenshot({ path: `tools/out/page-${width}.png`, fullPage: true });
+
+    if (width === 375 || width === 1440) {
+      await page.addScriptTag({ content: axeSource });
+      const res = await page.evaluate(() => window.axe.run(document, {
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] },
+      }));
+      for (const v of res.violations) {
+        failures.push(`axe @${width} [${v.impact}] ${v.id}: ${v.help} → ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`);
+      }
+      console.log(`axe @${width}: ${res.violations.length} violations, ${res.passes.length} passes`);
+    }
+
+    if (width === 1440) {
+      const broken = await page.evaluate(async () => {
+        for (const img of document.images) {
+          img.scrollIntoView();
+          await img.decode().catch(() => {});
+        }
+        return [...document.images].filter((i) => i.naturalWidth === 0).map((i) => i.src);
+      });
+      if (broken.length) failures.push(`broken images: ${broken}`);
+      const missing = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')]
+        .map((a) => a.getAttribute('href')).filter((h) => h.length > 1 && !document.querySelector(h)));
+      if (missing.length) failures.push(`missing anchors: ${missing}`);
+      await page.keyboard.press('Tab');
+      const first = await page.evaluate(() => document.activeElement?.textContent?.trim());
+      if (first !== 'Skip to content') failures.push(`first Tab stop is "${first}", expected skip link`);
+      const small = await page.evaluate(() => [...document.querySelectorAll('a.btn, .nav a')]
+        .filter((a) => { const r = a.getBoundingClientRect(); return r.width > 0 && (r.height < 24 || r.width < 24); })
+        .map((a) => a.textContent.trim()));
+      if (small.length) failures.push(`targets < 24px: ${small}`);
+    }
+    await page.close();
+  }
+  for (const path of ['/404.html', '/assets/docs/Reda_Mikou_CV.pdf', '/robots.txt', '/sitemap.xml', '/assets/img/og-card.png']) {
+    const r = await fetch(BASE + path);
+    if (!r.ok) failures.push(`GET ${path} → ${r.status}`);
+  }
+} finally {
+  await browser.close();
+  server.kill();
+}
+
+if (failures.length) {
+  console.error(`\n${failures.length} problem(s):\n- ${failures.join('\n- ')}`);
+  process.exit(1);
+}
+console.log(`OK — widths ${WIDTHS.join(', ')}: no overflow, no axe violations, assets and anchors resolve.`);

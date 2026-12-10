@@ -1,0 +1,14 @@
+{
+  "name": "redgainz-portfolio",
+  "private": true,
+  "description": "Static portfolio site — dev-only checks (no build step).",
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8765",
+    "check": "node tools/check.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "playwright-core": "^1.49.0"
+  }
+}
