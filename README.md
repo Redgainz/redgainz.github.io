@@ -31,7 +31,7 @@ Screenshots from the check land in `tools/out/` (git-ignored).
 ## Updating content
 
 - **New project**: add a row to the blotter table (`ref`, name, description, status), or a `<article class="panel feature">` block with a figure (WebP, explicit `width`/`height`, descriptive `alt`).
-- **New hobby**: copy an `<article class="panel card">` in `hobbies.html`; credit the image source in its `figcaption.credit`.
+- **New hobby**: copy an `<article class="panel card">` in `hobbies.html` — with a photo (free licence only; note the source in this README) or a typographic `figure.tile` like Elden Ring / Zelda.
 - **New CV**: replace `assets/docs/Reda_Mikou_CV.pdf` (keep the file name, links point to it) and update the size in the hero button.
 - **Social card**: edit `tools/og-card.html`, then `node tools/og-card.mjs`.
 - Bump `<lastmod>` in `sitemap.xml` and `dateModified` in the JSON-LD.
