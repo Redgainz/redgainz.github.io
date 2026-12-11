@@ -142,8 +142,6 @@ a { color: var(--cyan); text-underline-offset: .2em; }
 .card figure { position: relative; background: #f4f1ea; border-bottom: 1px solid var(--line); aspect-ratio: 4 / 3; overflow: hidden; }
 .card figure img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
 .card figure.contain img { object-fit: contain; padding: 1.25rem; }
-.foot .credits { flex-basis: 100%; font-size: .72rem; }
-.foot .credits a { color: var(--muted); }
 .card__body { padding: 1.1rem 1.2rem 1.3rem; }
 .card__body h2, .card__body h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; margin-top: .35rem; }
 .card__body p { color: var(--body); margin-top: .6rem; }

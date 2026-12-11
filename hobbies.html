@@ -34,7 +34,7 @@
   <link rel="preload" href="assets/fonts/jbmono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/desk.css">
   <link rel="stylesheet" href="assets/css/hall.css">
-  <script src="assets/js/hall.js" defer></script>
+  <script type="module" src="assets/js/hall.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -81,33 +81,7 @@
           <div class="hall__viewport" tabindex="0" role="group" aria-roledescription="interactive gallery"
                aria-label="Hall. Use the arrow keys to walk, Enter to look at the photo in front of you." aria-describedby="hall-now">
             <p class="hall__start m" aria-hidden="true">Click or tap the hall to play</p>
-            <div class="hall__world">
-              <div class="hall__wall" aria-hidden="true">
-                <p class="hall__led m">OFF-DESK GALLERY<b>OPEN</b> <span>PHILOSOPHY · MATHS · GAMES<b>LONG</b></span> <span>LIQUIDITY<b>INFINITE</b></span> <span>OFF-DESK GALLERY<b>OPEN</b></span> <span>PHILOSOPHY · MATHS · GAMES<b>LONG</b></span></p>
-              </div>
-              <div class="hall__floor" aria-hidden="true"></div>
-              <div class="avatar" aria-hidden="true">
-                <span class="avatar__shadow"></span>
-                <svg class="avatar__body" viewBox="0 0 64 108" width="64" height="108" focusable="false">
-                  <g class="leg leg-b"><rect x="25" y="70" width="8" height="32" rx="3" fill="#1b2433"/><rect x="23" y="99" width="12" height="6" rx="2" fill="#0a0c10"/></g>
-                  <g class="arm arm-b"><rect x="38" y="44" width="8" height="26" rx="4" fill="#1f2b3d"/><circle cx="42" cy="71" r="4" fill="#c99a76"/></g>
-                  <path d="M20 42 Q32 37 44 42 L46 74 H18 Z" fill="#243349"/>
-                  <path d="M27 41 L32 52 L37 41 Z" fill="#eef1f5"/>
-                  <path d="M30.5 43 H33.5 L35 62 L32 66 L29 62 Z" fill="#ffb547"/>
-                  <g class="leg leg-a"><rect x="31" y="70" width="8" height="32" rx="3" fill="#202b3c"/><rect x="31" y="99" width="12" height="6" rx="2" fill="#0a0c10"/></g>
-                  <rect x="29" y="33" width="6" height="7" fill="#b98a68"/>
-                  <ellipse cx="32" cy="22" rx="12" ry="13" fill="#c99a76"/>
-                  <path d="M19 21 Q19 7 32 7 Q46 7 45 20 Q41 13 32 14 Q24 14 22 22 Z" fill="#17120e"/>
-                  <path d="M18 23 Q18 6 32 6 Q46 6 46 23" fill="none" stroke="#2c333d" stroke-width="2.5"/>
-                  <rect x="15" y="19" width="6" height="10" rx="2.5" fill="#2c333d"/>
-                  <path d="M18 28 Q20 34 27 33" fill="none" stroke="#2c333d" stroke-width="1.8"/><circle cx="28" cy="33" r="1.8" fill="#ffb547"/>
-                  <circle cx="38" cy="22" r="1.5" fill="#17120e"/>
-                  <path d="M37 28 Q40 29 42 27" fill="none" stroke="#7a4f3a" stroke-width="1.4" stroke-linecap="round"/>
-                  <g class="arm arm-a"><rect x="21" y="44" width="8" height="26" rx="4" fill="#2a3a52"/><circle cx="25" cy="71" r="4" fill="#c99a76"/></g>
-                </svg>
-                <span class="avatar__bubble"></span>
-              </div>
-            </div>
+            <canvas class="hall__canvas" aria-hidden="true"></canvas>
           </div>
           <div class="hall__bar">
             <p class="hall__now m" id="hall-now" aria-live="polite">Walk to a frame.</p>
@@ -136,8 +110,8 @@
 
           <article class="panel card" aria-labelledby="i-riemann">
             <figure>
-              <img src="assets/img/riemann-portrait.webp" width="560" height="710" loading="lazy" decoding="async"
-                   alt="Engraved portrait of Bernhard Riemann in 1863: bearded, round glasses, dark jacket and bow tie, with his signature underneath.">
+              <img src="assets/img/riemann-colour.webp" width="700" height="798" loading="lazy" decoding="async" style="object-position: center 30%"
+                   alt="Colourised portrait of Bernhard Riemann: full dark beard, small oval glasses, white shirt, black bow tie and olive-brown jacket.">
             </figure>
             <div class="card__body">
               <p class="m" style="color:var(--amber)">Mathematics</p>
@@ -148,8 +122,8 @@
 
           <article class="panel card" aria-labelledby="i-elden">
             <figure>
-              <img src="assets/img/elden-ring-cosplay.webp" width="720" height="709" loading="lazy" decoding="async" style="object-position: center 45%"
-                   alt="Elden Ring cosplayers at Dragon Con 2025: two pot-headed warriors cross swords on stone steps while a hooded Tarnished and a robed knight look on.">
+              <img src="assets/img/elden-ring-tarnished.webp" width="900" height="905" loading="lazy" decoding="async" style="object-position: center 70%"
+                   alt="My Tarnished in Elden Ring, in dark blue armour with a round tree-emblem shield on the back, sitting in a field of pale flowers under a small golden tree, golden motes drifting in the night.">
             </figure>
             <div class="card__body">
               <h2 id="i-elden">Elden Ring</h2>
@@ -159,8 +133,8 @@
 
           <article class="panel card" aria-labelledby="i-zelda">
             <figure>
-              <img src="assets/img/zelda-ocarina.webp" width="800" height="533" loading="lazy" decoding="async" style="object-position: 60% center"
-                   alt="A gloved hand, dressed as Link, holding a blue Ocarina of Time with the gold Triforce emblem against a sunset.">
+              <img src="assets/img/zelda-oot-title.webp" width="960" height="721" loading="lazy" decoding="async"
+                   alt="Title screen of The Legend of Zelda: Ocarina of Time (1998): Link rides his horse across a hill at dusk under a full moon, next to the logo with the sword, the shield and Press Start.">
             </figure>
             <div class="card__body">
               <h2 id="i-zelda">The Legend of Zelda: Ocarina of Time</h2>
@@ -188,7 +162,7 @@
 
   <footer class="foot">
     <div class="wrap m"><span>© 2026 Reda Mikou · Paris</span><span><a href="index.html">← Back to the desk</a></span>
-      <span class="credits">Ocarina photo: Joshua Hurd, <a href="https://commons.wikimedia.org/wiki/File:Ocarina_of_Time.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped</span></div>
+</div>
   </footer>
 
   <dialog class="hall__dialog" aria-labelledby="hall-dialog-title">

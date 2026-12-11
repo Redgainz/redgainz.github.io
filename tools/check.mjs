@@ -24,17 +24,18 @@ async function checkHall(page, width) {
   const tag = `hall @${width}`;
   const vp = page.locator('.hall__viewport');
   if (!(await vp.isVisible())) { failures.push(`${tag}: not visible (hall.js did not run?)`); return; }
-  const frames = await page.locator('.hall .frame').count();
-  const cards = await page.locator('.interests .card').count();
-  if (frames !== cards) failures.push(`${tag}: ${frames} frames for ${cards} cards`);
-  const x = () => page.locator('.avatar').evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+  const painted = await page.locator('.hall__canvas').evaluate((c) => c.width > 0 && c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v) => v !== 0));
+  if (!painted) failures.push(`${tag}: canvas is blank`);
+  const x = () => vp.evaluate((el) => Number(el.dataset.x));
+  await vp.scrollIntoViewIfNeeded();
   await vp.focus();
+  await page.waitForTimeout(300); // let the IntersectionObserver start the loop
   const x0 = await x();
   await page.keyboard.down('ArrowRight');
-  await page.waitForTimeout(900);
+  await page.waitForTimeout(2300); // door (x 30) → first frame (x 170) at 70 px/s
   await page.keyboard.up('ArrowRight');
   const x1 = await x();
-  if (!(x1 > x0 + 100)) failures.push(`${tag}: avatar did not walk (${x0} → ${x1})`);
+  if (!(x1 > x0 + 40)) failures.push(`${tag}: avatar did not walk (${x0} → ${x1})`);
   const now = (await page.locator('.hall__now').textContent()).trim();
   if (!now.startsWith('In front of:')) failures.push(`${tag}: no frame announced ("${now}")`);
   await page.keyboard.press('Enter');
@@ -45,12 +46,13 @@ async function checkHall(page, width) {
   const back = await page.evaluate(() => document.activeElement?.classList.contains('hall__viewport'));
   if (!back) failures.push(`${tag}: focus did not return to the hall after closing`);
   await vp.screenshot({ path: `tools/out/hall-${width}.png`, animations: 'disabled' });
-  console.log(`${tag}: walked ${Math.round(x1 - x0)} px, "${now}"`);
+  console.log(`${tag}: walked ${Math.round(x1 - x0)} art px, "${now}"`);
 }
 const browser = await chromium.launch({ executablePath: CHROME });
 try {
   for (const { path: pagePath, name } of PAGES) for (const width of WIDTHS) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
+    page.on('pageerror', (err) => failures.push(`${name} @${width} JS error: ${err.message}`));
     await page.goto(`${BASE}${pagePath}`, { waitUntil: 'networkidle' });
     const overflow = await page.evaluate(() => {
       const vw = document.documentElement.clientWidth;

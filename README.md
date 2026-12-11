@@ -11,10 +11,10 @@ Static HTML and CSS, no build step, no trackers. The only JavaScript is `assets/
 |---|---|
 | `index.html` | Main page: results ticker, hero + profile panel, thesis, project blotter, experience, contact. JSON-LD (ProfilePage, Person, Thesis) in `<head>` |
 | `hobbies.html` | Separate "Hobbies" tab: the hall (2D avatar walking past the photos), then the same hobbies as cards (Spinoza, Riemann, Elden Ring, Zelda, boxing) |
-| `assets/css/hall.css`, `assets/js/hall.js` | The hall. Progressive enhancement: the section is `hidden` until the script runs; frames are built from the `.interests .card` articles, so the cards stay the single source of truth |
+| `assets/css/hall.css`, `assets/js/hall*.js` | The hall: a pixel-art museum drawn on a low-res canvas (135 px tall, scaled ×3/×4 with `image-rendering: pixelated`). `hall.js` = state, input, camera; `hall-art.js` = room, props, frames, 3×5 pixel font; `hall-sprite.js` = the avatar. Progressive enhancement: the section is `hidden` until the module runs; frames are built from the `.interests .card` articles (photo, title, `.goat` badge, `object-position` as crop focus), so the cards stay the single source of truth |
 | `assets/css/desk.css` | Tokens (palette with contrast ratios), self-hosted `@font-face`, layout and components; breakpoints 420 / 640 / 860 / 1000 px |
 | `assets/fonts/` | IBM Plex Sans and JetBrains Mono, SIL OFL 1.1 — licences alongside |
-| `assets/img/` | Figures (WebP), hobbies photos via Wikimedia Commons: Spinoza *Ethica* 1677 (public domain), Riemann portrait (Smithsonian, no known restrictions), Elden Ring cosplay at Dragon Con 2025 by Thomson200 (CC0), Ocarina of Time by Joshua Hurd (CC BY 2.0, credited in the hobbies footer), `og-card.png`, `apple-touch-icon.png` |
+| `assets/img/` | Figures (WebP), hobbies photos: Spinoza *Ethica* 1677 title page (public domain, Wikimedia Commons); colourised Riemann portrait, Elden Ring and Ocarina of Time screenshots supplied by Reda (games © FromSoftware / Bandai Namco and © Nintendo); `og-card.png`, `apple-touch-icon.png` |
 | `assets/docs/Reda_Mikou_CV.pdf` | Downloadable CV |
 | `404.html`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `.nojekyll` | GitHub Pages plumbing |
 | `tools/` | Dev-only: `check.mjs` (QA), `og-card.html` + `og-card.mjs` (social card), `touch-icon.mjs` |
