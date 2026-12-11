@@ -14,6 +14,9 @@ Static site: two pages — `index.html` (CV, thesis, projects, experience, conta
 ## Accessibility (WCAG 2.2 AA)
 Semantic landmarks, skip link, visible `:focus-visible`, targets ≥ 24 px (buttons 44 px), descriptive `alt` on every figure, `lang` on non-English text, text contrast ≥ 4.5:1, `prefers-reduced-motion` respected.
 
+## Cache busting
+CSS and JS URLs carry `?v=<date><letter>` (pages and the `import` lines of `assets/js/hall*.js`). Bump it everywhere whenever a CSS or JS file changes, or returning visitors keep the old file.
+
 ## Checks
 `npm run check` must pass before committing (overflow 320–1920 px, axe-core, assets, anchors).
 

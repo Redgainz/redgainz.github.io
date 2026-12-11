@@ -4,10 +4,10 @@
 // Keyboard works only while the hall has focus; touch uses the pad or a tap on the scene.
 import {
   H, FEET_Y, buildRoom, drawPhoto, drawHighlight, drawDust, drawBubble, drawName, drawShadow, dither,
-} from './hall-art.js';
-import { drawLaunchBay, drawHangingSuit, drawShipStanding } from './hall-bay.js';
-import { buildSpace, launchShip, stepShip, nearestBody, renderSpace } from './hall-space.js';
-import { makeSprites } from './hall-sprite.js';
+} from './hall-art.js?v=20261211b';
+import { drawLaunchBay, drawHangingSuit, drawShipStanding } from './hall-bay.js?v=20261211b';
+import { buildSpace, launchShip, stepShip, nearestBody, renderSpace } from './hall-space.js?v=20261211b';
+import { makeSprites } from './hall-sprite.js?v=20261211b';
 
 const SPEED = 70;            // art px per second
 const RANGE = { frame: 34, locker: 14, ship: 22 };

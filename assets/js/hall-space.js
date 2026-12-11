@@ -1,7 +1,7 @@
 // Space: after launch, fly the LONG GAMMA through a small, original star system.
 // Bodies can be scanned; the station brings you back to the museum.
-import { H, rect, dither, text, textWidth, rng, bayer, canvas } from './hall-art.js';
-import { SHIP } from './hall-bay.js';
+import { H, rect, dither, text, textWidth, rng, bayer, canvas } from './hall-art.js?v=20261211b';
+import { SHIP } from './hall-bay.js?v=20261211b';
 
 export const SPACE_W = 1500;
 const ACC = 170;             // px/s²

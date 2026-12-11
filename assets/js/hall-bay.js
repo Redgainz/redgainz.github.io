@@ -1,6 +1,6 @@
 // The launch bay at the end of the museum: suit locker, bulkhead, hangar and the ship "LONG GAMMA".
 // Original pixel art; positions are art px relative to the last frame (lastX).
-import { H, FLOOR_Y, RAIL_Y, C, rect, dither, text, textWidth, rng } from './hall-art.js';
+import { H, FLOOR_Y, RAIL_Y, C, rect, dither, text, textWidth, rng } from './hall-art.js?v=20261211b';
 
 export const BAY = { sign: 62, locker: 100, bulkhead: 132, porthole: 178, gantry: 216, ship: 250 };
 
