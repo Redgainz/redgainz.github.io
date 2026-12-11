@@ -216,6 +216,8 @@ function initHall(root) {
   dialog?.addEventListener('close', () => viewport.focus({ preventScroll: true }));
 
   root.hidden = false;
+  const list = document.querySelector('.interests');
+  if (list) list.hidden = true;
   resize();
   new ResizeObserver(resize).observe(viewport);
   new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop())).observe(viewport);

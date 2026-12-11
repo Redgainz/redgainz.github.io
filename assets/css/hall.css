@@ -59,7 +59,9 @@
 .hall__dialog p { color: var(--body); margin-top: .5rem; }
 .hall__dialog form { margin-top: 1rem; }
 
-.list-title { margin-top: 3rem; font-size: 1.2rem; font-weight: 600; color: var(--body); }
+/* Once the hall runs, the hobby cards are only its data source (they stay visible without JS). */
+.interests[hidden] { display: none; }
+.hall ~ .also { margin-top: 2.5rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .hall__start { transition: none; }
