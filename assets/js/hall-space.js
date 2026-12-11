@@ -1,7 +1,7 @@
-// Space: after launch, fly the LONG GAMMA through a small, original star system.
+// Space: after launch, fly the NOMAD through a small, original star system.
 // Bodies can be scanned; the station brings you back to the museum.
-import { H, rect, dither, text, textWidth, rng, bayer, canvas } from './hall-art.js?v=20261211b';
-import { SHIP } from './hall-bay.js?v=20261211b';
+import { H, rect, dither, text, textWidth, rng, bayer, canvas } from './hall-art.js?v=20261211c';
+import { SHIP } from './hall-bay.js?v=20261211c';
 
 export const SPACE_W = 1500;
 const ACC = 170;             // px/s²
@@ -15,12 +15,12 @@ export const BODIES = [
     info: 'Station: dock here to walk back into the museum.' },
   { id: 'zeta', name: 'Zeta', x: 340, y: 64, r: 20, action: 'SCAN',
     info: 'Zeta: a ringed world where every zero lines up on the critical line. Probably.' },
-  { id: 'vol', name: 'Volatility', x: 690, y: 84, r: 36, action: 'SCAN',
-    info: 'Volatility: a stormy gas giant. Mean-reverting, eventually.' },
-  { id: 'tail', name: 'Tail Risk Belt', x: 1010, y: 70, r: 46, action: 'SCAN',
-    info: 'Tail Risk Belt: rare rocks, but they do hit.' },
-  { id: 'swan', name: 'Black Swan Nebula', x: 1330, y: 56, r: 34, action: 'SCAN',
-    info: 'Black Swan Nebula: nobody saw it coming.' },
+  { id: 'ember', name: 'Ember', x: 690, y: 84, r: 36, action: 'SCAN',
+    info: 'Ember: a gas giant wrapped in copper clouds, with a red storm older than the station.' },
+  { id: 'belt', name: 'Shard Belt', x: 1010, y: 70, r: 46, action: 'SCAN',
+    info: 'Shard Belt: thousands of rocks drifting in slow motion. Mind the paint.' },
+  { id: 'nebula', name: 'Lantern Nebula', x: 1330, y: 56, r: 34, action: 'SCAN',
+    info: 'Lantern Nebula: a cloud of gas lit from the inside by newborn stars.' },
 ];
 
 // ---------- art ----------
@@ -111,7 +111,7 @@ export function buildSpace() {
   drawNebula(g, BODIES[4], rand);
   BODIES.forEach((b) => {
     const label = b.name.toUpperCase();
-    text(g, label, b.x - Math.floor(textWidth(label) / 2), b.id === 'tail' ? 6 : Math.min(H - 7, b.y + b.r + 6), '#8c96a3');
+    text(g, label, b.x - Math.floor(textWidth(label) / 2), b.id === 'belt' ? 6 : Math.min(H - 7, b.y + b.r + 6), '#8c96a3');
   });
   return {
     bg,
@@ -144,7 +144,7 @@ export function stepShip(ship, input, dt) {
 }
 
 export function nearestBody(ship) {
-  return BODIES.find((b) => Math.hypot(b.x - ship.x, (b.y - ship.y) * (b.id === 'tail' ? 0.4 : 1))
+  return BODIES.find((b) => Math.hypot(b.x - ship.x, (b.y - ship.y) * (b.id === 'belt' ? 0.4 : 1))
     <= (b.id === 'station' ? DOCK_RANGE : b.r + SCAN_RANGE)) ?? null;
 }
 

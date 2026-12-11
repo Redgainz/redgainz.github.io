@@ -1,6 +1,6 @@
-// The launch bay at the end of the museum: suit locker, bulkhead, hangar and the ship "LONG GAMMA".
+// The launch bay at the end of the museum: suit locker, bulkhead, hangar and the ship "NOMAD".
 // Original pixel art; positions are art px relative to the last frame (lastX).
-import { H, FLOOR_Y, RAIL_Y, C, rect, dither, text, textWidth, rng } from './hall-art.js?v=20261211b';
+import { H, FLOOR_Y, RAIL_Y, C, rect, dither, text, textWidth, rng } from './hall-art.js?v=20261211c';
 
 export const BAY = { sign: 62, locker: 100, bulkhead: 132, porthole: 178, gantry: 216, ship: 250 };
 
@@ -137,7 +137,7 @@ export function drawShipStanding(g, cx, base, flame, t) {
   [4, 8, 12, 14, 16].forEach((w, i) => rect(g, cx - w / 2, base - 62 + i * 2, w, 2, i === 0 ? S.stripe : S.hull));
   rect(g, cx - 4, base - 47, 8, 7, S.dark); rect(g, cx - 3, base - 46, 6, 5, S.glass); rect(g, cx - 3, base - 46, 2, 1, S.glassHi);
   rect(g, cx - 9, base - 36, 18, 3, S.stripe); rect(g, cx - 9, base - 33, 18, 1, S.stripeLo);
-  text(g, 'LG-1', cx - 7, base - 30, S.dark);
+  text(g, 'NM-1', cx - 7, base - 30, S.dark);
   rect(g, cx - 3, base - 22, 6, 8, S.hullLo); rect(g, cx - 2, base - 21, 4, 6, S.dark); // hatch
   rect(g, cx - 6, base - 12, 12, 3, S.dark); rect(g, cx - 4, base - 9, 8, 2, '#3a424d'); // nozzle
   if (flame > 0) {

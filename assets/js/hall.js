@@ -1,13 +1,13 @@
 // The hall: walk a pixel avatar through an off-desk museum of the hobby photos,
-// suit up at the end, board the LONG GAMMA and fly around a small star system.
+// suit up at the end, board the NOMAD and fly around a small star system.
 // Exhibits are read from the hobby cards (.interests .card), so adding a card adds a frame.
 // Keyboard works only while the hall has focus; touch uses the pad or a tap on the scene.
 import {
   H, FEET_Y, buildRoom, drawPhoto, drawHighlight, drawDust, drawBubble, drawName, drawShadow, dither,
-} from './hall-art.js?v=20261211b';
-import { drawLaunchBay, drawHangingSuit, drawShipStanding } from './hall-bay.js?v=20261211b';
-import { buildSpace, launchShip, stepShip, nearestBody, renderSpace } from './hall-space.js?v=20261211b';
-import { makeSprites } from './hall-sprite.js?v=20261211b';
+} from './hall-art.js?v=20261211c';
+import { drawLaunchBay, drawHangingSuit, drawShipStanding } from './hall-bay.js?v=20261211c';
+import { buildSpace, launchShip, stepShip, nearestBody, renderSpace } from './hall-space.js?v=20261211c';
+import { makeSprites } from './hall-sprite.js?v=20261211c';
 
 const SPEED = 70;            // art px per second
 const RANGE = { frame: 34, locker: 14, ship: 22 };
@@ -105,7 +105,7 @@ function initHall(root) {
   const { room, g: roomG, frames: geo, width } = buildRoom(exhibits);
   const frames = exhibits.map((ex, i) => ({ ...ex, ...geo[i] }));
   const bay = drawLaunchBay(roomG, frames[frames.length - 1].x, width);
-  const items = [...frames, { kind: 'locker', x: bay.locker, title: 'Suit locker' }, { kind: 'ship', x: bay.ship, title: 'LONG GAMMA' }];
+  const items = [...frames, { kind: 'locker', x: bay.locker, title: 'Suit locker' }, { kind: 'ship', x: bay.ship, title: 'NOMAD' }];
   frames.forEach((f) => {
     const paintPhoto = () => drawPhoto(roomG, f.x, f.img, f.focus);
     if (f.img.complete && f.img.naturalWidth) paintPhoto();
@@ -154,7 +154,7 @@ function initHall(root) {
     viewport.dataset.near = near ? (near.kind ?? near.id) : '';
     helps.forEach((h) => { h.hidden = h.dataset.mode !== (mode === 'space' ? 'space' : 'museum'); });
     if (downBtn) downBtn.hidden = mode !== 'space';
-    if (mode === 'launch') { setAction('Look', false); say('Launching the ', { b: 'LONG GAMMA' }, '…'); return; }
+    if (mode === 'launch') { setAction('Look', false); say('Launching the ', { b: 'NOMAD' }, '…'); return; }
     if (mode === 'space') {
       setAction(near?.id === 'station' ? 'Dock' : 'Scan', Boolean(near));
       if (near) say('Near ', { b: near.name }, near.id === 'station' ? '. Press Enter to dock.' : '. Press Enter to scan.');
@@ -169,7 +169,7 @@ function initHall(root) {
       return;
     }
     setAction('Board', true);
-    say('The ', { b: 'LONG GAMMA' }, suit ? '. Press Enter to board and launch.' : '. You need a spacesuit to board: the locker is just behind you.');
+    say('The ', { b: 'NOMAD' }, suit ? '. Press Enter to board and launch.' : '. You need a spacesuit to board: the locker is just behind you.');
   };
   const sayInfo = (body) => say({ b: body.name }, ` — ${body.info.split(': ').slice(1).join(': ')}`);
 
