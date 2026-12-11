@@ -18,6 +18,35 @@ await new Promise((r) => setTimeout(r, 800));
 mkdirSync('tools/out', { recursive: true });
 
 const failures = [];
+
+// The hall: the avatar walks with the keyboard, a frame gets announced, Enter opens the close-up.
+async function checkHall(page, width) {
+  const tag = `hall @${width}`;
+  const vp = page.locator('.hall__viewport');
+  if (!(await vp.isVisible())) { failures.push(`${tag}: not visible (hall.js did not run?)`); return; }
+  const frames = await page.locator('.hall .frame').count();
+  const cards = await page.locator('.interests .card').count();
+  if (frames !== cards) failures.push(`${tag}: ${frames} frames for ${cards} cards`);
+  const x = () => page.locator('.avatar').evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41);
+  await vp.focus();
+  const x0 = await x();
+  await page.keyboard.down('ArrowRight');
+  await page.waitForTimeout(900);
+  await page.keyboard.up('ArrowRight');
+  const x1 = await x();
+  if (!(x1 > x0 + 100)) failures.push(`${tag}: avatar did not walk (${x0} → ${x1})`);
+  const now = (await page.locator('.hall__now').textContent()).trim();
+  if (!now.startsWith('In front of:')) failures.push(`${tag}: no frame announced ("${now}")`);
+  await page.keyboard.press('Enter');
+  const open = await page.locator('.hall__dialog').evaluate((d) => d.open && d.querySelector('img').naturalWidth >= 0 && d.querySelector('h2').textContent.length > 0);
+  if (!open) failures.push(`${tag}: Enter did not open the close-up`);
+  await page.screenshot({ path: `tools/out/hall-dialog-${width}.png`, animations: 'disabled' });
+  await page.keyboard.press('Escape');
+  const back = await page.evaluate(() => document.activeElement?.classList.contains('hall__viewport'));
+  if (!back) failures.push(`${tag}: focus did not return to the hall after closing`);
+  await vp.screenshot({ path: `tools/out/hall-${width}.png`, animations: 'disabled' });
+  console.log(`${tag}: walked ${Math.round(x1 - x0)} px, "${now}"`);
+}
 const browser = await chromium.launch({ executablePath: CHROME });
 try {
   for (const { path: pagePath, name } of PAGES) for (const width of WIDTHS) {
@@ -53,7 +82,7 @@ try {
           img.scrollIntoView();
           await img.decode().catch(() => {});
         }
-        return [...document.images].filter((i) => i.naturalWidth === 0).map((i) => i.src);
+        return [...document.images].filter((i) => i.getAttribute('src') && i.naturalWidth === 0).map((i) => i.src);
       });
       if (broken.length) failures.push(`broken images: ${broken}`);
       const missing = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')]
@@ -67,6 +96,7 @@ try {
         .map((a) => a.textContent.trim()));
       if (small.length) failures.push(`targets < 24px: ${small}`);
     }
+    if (name === 'hobbies' && (width === 375 || width === 1440)) await checkHall(page, width);
     await page.close();
   }
   for (const path of ['/404.html', '/assets/docs/Reda_Mikou_CV.pdf', '/robots.txt', '/sitemap.xml', '/assets/img/og-card.png']) {

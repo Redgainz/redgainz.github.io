@@ -1,0 +1,119 @@
+/* The hall: a 2D room where an avatar walks past the hobby photos.
+   Progressive enhancement: the section is [hidden] until hall.js runs. */
+
+.hall { margin-top: 2rem; }
+.hall__help { color: var(--muted); display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.hall__help kbd { font: 700 .75rem/1 var(--mono); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: .2rem .4rem; }
+
+.hall__viewport {
+  --h: clamp(400px, 52vw, 540px);
+  position: relative; height: var(--h); margin-top: .9rem; overflow: hidden; overflow: clip;
+  border: 1px solid var(--line); border-radius: 6px; background: #0e1116; cursor: pointer;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.hall__viewport:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.hall__viewport:not(:focus-within) .hall__start { opacity: 1; }
+.hall__start {
+  position: absolute; left: 50%; top: 3rem; transform: translateX(-50%); z-index: 5; opacity: 0; pointer-events: none; white-space: nowrap; font-size: .8rem;
+  background: rgb(11 13 16 / .85); border: 1px solid var(--line); border-radius: 999px; padding: .45rem .9rem; color: var(--ink);
+  transition: opacity .2s ease;
+}
+
+.hall__world { position: absolute; inset: 0 auto 0 0; height: 100%; will-change: transform; }
+
+/* Wall, LED strip, floor */
+.hall__wall {
+  position: absolute; inset: 0 0 22% 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 239px, rgb(255 255 255 / .025) 239px 240px),
+    linear-gradient(#12161c, #0f1217);
+}
+.hall__led {
+  position: absolute; top: 0; left: 0; right: 0; height: 2.1rem; display: flex; align-items: center; gap: 3rem; padding-left: 2rem;
+  background: #07090b; border-bottom: 1px solid var(--line); color: var(--muted); white-space: nowrap; overflow: hidden;
+}
+.hall__led b { color: var(--amber); margin-left: .5rem; }
+.hall__floor {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 22%;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .035) 0 1px, transparent 1px 120px),
+    linear-gradient(#1a1f26, #101318);
+  border-top: 2px solid #2a313a;
+}
+
+/* Frames */
+.frame { position: absolute; bottom: calc(22% + 4.5rem); width: 240px; transform: translateX(-50%); text-align: center; }
+.frame::before { /* spotlight */
+  content: ""; position: absolute; left: 50%; top: -6.5rem; width: 360px; height: 150%; transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(50% 60% at 50% 0%, rgb(255 181 71 / .10), transparent 70%);
+  transition: opacity .25s ease; opacity: .6;
+}
+.frame__pic {
+  position: relative; aspect-ratio: 4 / 3; padding: 8px; background: #1c1710;
+  border: 3px solid #8a6a2c; box-shadow: 0 0 0 1px #000, 0 18px 30px -14px #000;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.frame__pic img { width: 100%; height: 100%; object-fit: cover; background: #f4f1ea; }
+.frame__plaque { display: inline-block; margin-top: .7rem; padding: .25rem .6rem; background: #20262e; border: 1px solid #343c46; border-radius: 2px; color: var(--body); max-width: 100%; }
+.frame.is-near::before { opacity: 1; background: radial-gradient(50% 60% at 50% 0%, rgb(255 181 71 / .24), transparent 72%); }
+.frame.is-near .frame__pic { transform: translateY(-6px); border-color: var(--amber); box-shadow: 0 0 0 1px #000, 0 0 28px -6px rgb(255 181 71 / .55), 0 24px 34px -14px #000; }
+.frame.is-near .frame__plaque { color: var(--amber); border-color: var(--amber); }
+
+/* Avatar */
+.avatar { position: absolute; bottom: 7%; left: 0; width: 96px; height: 162px; z-index: 3; will-change: transform; }
+.avatar__body { width: 100%; height: 100%; transform-origin: 50% 100%; }
+.avatar.is-left .avatar__body { transform: scaleX(-1); }
+.avatar__shadow { position: absolute; left: 12px; right: 12px; bottom: -5px; height: 11px; border-radius: 50%; background: rgb(0 0 0 / .45); }
+.avatar .leg { transform-box: fill-box; transform-origin: 50% 0; }
+.avatar .arm { transform-box: fill-box; transform-origin: 50% 10%; }
+.avatar.is-walking .leg-a, .avatar.is-walking .arm-b { animation: swing .42s ease-in-out infinite alternate; }
+.avatar.is-walking .leg-b, .avatar.is-walking .arm-a { animation: swing .42s ease-in-out infinite alternate-reverse; }
+.avatar.is-walking .avatar__body { animation: bob .21s ease-in-out infinite alternate; }
+.avatar.is-left.is-walking .avatar__body { animation-name: bob-left; }
+@keyframes swing { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes bob { to { transform: translateY(-3px); } }
+@keyframes bob-left { from { transform: scaleX(-1); } to { transform: scaleX(-1) translateY(-3px); } }
+.avatar__bubble {
+  position: absolute; bottom: 78%; left: 88%; transform: translateX(8px); white-space: nowrap;
+  background: var(--ink); color: #111; padding: .3rem .55rem; border-radius: 6px; font: 700 .72rem/1 var(--mono);
+  opacity: 0; transition: opacity .2s ease;
+}
+.avatar__bubble::after { content: ""; position: absolute; right: 100%; bottom: 4px; border: 6px solid transparent; border-right-color: var(--ink); }
+.avatar.has-bubble .avatar__bubble { opacity: 1; }
+
+/* Status line + touch pad */
+.hall__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .9rem; }
+.hall__now { color: var(--body); min-height: 1.5em; }
+.hall__now b { color: var(--amber); font-weight: 600; }
+.hall__pad { display: flex; gap: .5rem; }
+.hall__pad button {
+  min-width: 3.2rem; min-height: 3rem; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  font: 700 .9rem/1 var(--mono); cursor: pointer; touch-action: none;
+}
+.hall__pad button:hover, .hall__pad button.is-held { border-color: var(--amber); color: var(--amber); }
+.hall__pad button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.hall__pad .look { min-width: 5.5rem; background: var(--amber); color: #111; border-color: var(--amber); }
+.hall__pad .look:hover { background: var(--amber-hi); color: #111; }
+
+/* Close-up dialog */
+.hall__dialog { max-width: min(92vw, 760px); padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+.hall__dialog::backdrop { background: rgb(0 0 0 / .72); }
+.hall__dialog img { width: 100%; max-height: 62vh; object-fit: contain; background: #f4f1ea; }
+.hall__dialog .body { padding: 1.1rem 1.2rem 1.3rem; }
+.hall__dialog h2 { font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; }
+.hall__dialog p { color: var(--body); margin-top: .5rem; }
+.hall__dialog form { margin-top: 1rem; }
+
+.list-title { margin-top: 3rem; font-size: 1.2rem; font-weight: 600; color: var(--body); }
+
+@media (max-width: 600px) {
+  .frame { width: 180px; bottom: calc(22% + 3.4rem); }
+  .frame::before { width: 260px; }
+  .avatar { width: 80px; height: 135px; bottom: 5%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar.is-walking .leg, .avatar.is-walking .arm, .avatar.is-walking .avatar__body { animation: none; }
+  .frame__pic, .frame::before { transition: none; }
+}
+.hall__pad .look[aria-disabled="true"] { background: var(--panel); color: var(--muted); border-color: var(--line); cursor: default; }

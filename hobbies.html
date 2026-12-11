@@ -33,8 +33,9 @@
   <link rel="preload" href="assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jbmono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/desk.css">
-
-  </head>
+  <link rel="stylesheet" href="assets/css/hall.css">
+  <script src="assets/js/hall.js" defer></script>
+</head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
@@ -68,6 +69,58 @@
       <div class="wrap">
         <div class="head"><span class="m tag">OFF-DESK</span><h1 id="i-title">Hobbies</h1></div>
         <p class="lede">What runs in the background when the screens are off.</p>
+
+        <section class="hall" hidden aria-labelledby="hall-title">
+          <h2 id="hall-title" class="visually-hidden">The hall: walk past the photos</h2>
+          <p class="hall__help m">
+            <span><kbd>←</kbd> <kbd>→</kbd> or <kbd>Q</kbd> <kbd>D</kbd> walk</span>
+            <span><kbd>↑</kbd> or <kbd>Space</kbd> jump</span>
+            <span><kbd>Enter</kbd> or <kbd>E</kbd> look closer</span>
+            <span>Touch: hold ◀ ▶ or tap the floor</span>
+          </p>
+          <div class="hall__viewport" tabindex="0" role="group" aria-roledescription="interactive gallery"
+               aria-label="Hall. Use the arrow keys to walk, Enter to look at the photo in front of you." aria-describedby="hall-now">
+            <p class="hall__start m" aria-hidden="true">Click or tap the hall to play</p>
+            <div class="hall__world">
+              <div class="hall__wall" aria-hidden="true">
+                <p class="hall__led m">OFF-DESK GALLERY<b>OPEN</b> <span>PHILOSOPHY · MATHS · GAMES<b>LONG</b></span> <span>LIQUIDITY<b>INFINITE</b></span> <span>OFF-DESK GALLERY<b>OPEN</b></span> <span>PHILOSOPHY · MATHS · GAMES<b>LONG</b></span></p>
+              </div>
+              <div class="hall__floor" aria-hidden="true"></div>
+              <div class="avatar" aria-hidden="true">
+                <span class="avatar__shadow"></span>
+                <svg class="avatar__body" viewBox="0 0 64 108" width="64" height="108" focusable="false">
+                  <g class="leg leg-b"><rect x="25" y="70" width="8" height="32" rx="3" fill="#1b2433"/><rect x="23" y="99" width="12" height="6" rx="2" fill="#0a0c10"/></g>
+                  <g class="arm arm-b"><rect x="38" y="44" width="8" height="26" rx="4" fill="#1f2b3d"/><circle cx="42" cy="71" r="4" fill="#c99a76"/></g>
+                  <path d="M20 42 Q32 37 44 42 L46 74 H18 Z" fill="#243349"/>
+                  <path d="M27 41 L32 52 L37 41 Z" fill="#eef1f5"/>
+                  <path d="M30.5 43 H33.5 L35 62 L32 66 L29 62 Z" fill="#ffb547"/>
+                  <g class="leg leg-a"><rect x="31" y="70" width="8" height="32" rx="3" fill="#202b3c"/><rect x="31" y="99" width="12" height="6" rx="2" fill="#0a0c10"/></g>
+                  <rect x="29" y="33" width="6" height="7" fill="#b98a68"/>
+                  <ellipse cx="32" cy="22" rx="12" ry="13" fill="#c99a76"/>
+                  <path d="M19 21 Q19 7 32 7 Q46 7 45 20 Q41 13 32 14 Q24 14 22 22 Z" fill="#17120e"/>
+                  <path d="M18 23 Q18 6 32 6 Q46 6 46 23" fill="none" stroke="#2c333d" stroke-width="2.5"/>
+                  <rect x="15" y="19" width="6" height="10" rx="2.5" fill="#2c333d"/>
+                  <path d="M18 28 Q20 34 27 33" fill="none" stroke="#2c333d" stroke-width="1.8"/><circle cx="28" cy="33" r="1.8" fill="#ffb547"/>
+                  <circle cx="38" cy="22" r="1.5" fill="#17120e"/>
+                  <path d="M37 28 Q40 29 42 27" fill="none" stroke="#7a4f3a" stroke-width="1.4" stroke-linecap="round"/>
+                  <g class="arm arm-a"><rect x="21" y="44" width="8" height="26" rx="4" fill="#2a3a52"/><circle cx="25" cy="71" r="4" fill="#c99a76"/></g>
+                </svg>
+                <span class="avatar__bubble"></span>
+              </div>
+            </div>
+          </div>
+          <div class="hall__bar">
+            <p class="hall__now m" id="hall-now" aria-live="polite">Walk to a frame.</p>
+            <div class="hall__pad" role="group" aria-label="Hall controls">
+              <button type="button" data-dir="-1" aria-label="Walk left">◀</button>
+              <button type="button" class="jump" aria-label="Jump">▲</button>
+              <button type="button" class="look">Look</button>
+              <button type="button" data-dir="1" aria-label="Walk right">▶</button>
+            </div>
+          </div>
+          <h2 class="list-title">Prefer a list?</h2>
+        </section>
+
         <div class="interests">
           <article class="panel card" aria-labelledby="i-spinoza">
             <figure class="contain">
@@ -137,5 +190,14 @@
     <div class="wrap m"><span>© 2026 Reda Mikou · Paris</span><span><a href="index.html">← Back to the desk</a></span>
       <span class="credits">Ocarina photo: Joshua Hurd, <a href="https://commons.wikimedia.org/wiki/File:Ocarina_of_Time.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped</span></div>
   </footer>
+
+  <dialog class="hall__dialog" aria-labelledby="hall-dialog-title">
+    <img alt="">
+    <div class="body">
+      <h2 id="hall-dialog-title"></h2>
+      <p></p>
+      <form method="dialog"><button class="btn" type="submit">Back to the hall <span aria-hidden="true">(Esc)</span></button></form>
+    </div>
+  </dialog>
 </body>
 </html>
