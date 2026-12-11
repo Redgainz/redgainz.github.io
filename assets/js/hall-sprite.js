@@ -1,5 +1,5 @@
 // The avatar: an original 16×32 pixel trader (headset, navy suit, amber tie), facing right.
-import { canvas } from './hall-art.js?v=20261211d';
+import { canvas } from './hall-art.js?v=20261211f';
 
 const PALETTE = {
   k: '#0b0d10', g: '#3a424d', h: '#2a1d14', H: '#4a3322', s: '#d9a37e', S: '#b07d5c', e: '#0b0d10',

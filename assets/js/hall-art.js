@@ -109,6 +109,8 @@ const GLYPHS = {
   '&': '.#. #.# .#. #.# .##',
   '>': '#.. .#. ..# .#. #..',
   '<': '..# .#. #.. .#. ..#',
+  '(': '..# .#. .#. .#. ..#',
+  ')': '#.. .#. .#. .#. #..',
 };
 const glyph = (ch) => (GLYPHS[ch] ?? GLYPHS['?']).replaceAll(' ', '');
 
@@ -225,15 +227,26 @@ export function drawPlant(g, x) {
   rect(g, x - 5, 114, 2, 12, '#a85d3a'); rect(g, x + 3, 114, 2, 12, '#6b3822');
 }
 
-function drawBust(g, x) {
-  const m = ['#e6e1d6', '#cfc9bb', '#a9a394'];
-  rect(g, x - 8, 100, 16, 3, m[0]); rect(g, x - 7, 103, 14, 21, m[1]); rect(g, x - 7, 103, 3, 21, m[0]);
-  rect(g, x + 4, 103, 3, 21, m[2]); rect(g, x - 8, 124, 16, 3, m[2]);
-  rect(g, x - 2, 108, 1, 6, m[2]); rect(g, x + 1, 113, 1, 5, m[2]); // veins
-  rect(g, x - 7, 94, 14, 6, m[1]); rect(g, x - 6, 93, 12, 1, m[0]); // shoulders
-  rect(g, x - 2, 89, 4, 5, m[1]); // neck
-  rect(g, x - 4, 79, 8, 10, m[0]); rect(g, x - 3, 78, 6, 1, m[1]); rect(g, x + 2, 81, 2, 7, m[2]);
-  rect(g, x - 5, 80, 2, 4, m[1]); rect(g, x - 3, 87, 6, 2, m[1]); // curls, beard
+// Bronze boxer statuette (Muhammad Ali, raised right glove) on a wooden plinth with a brass plate.
+function drawAliStatue(g, x) {
+  const B = { lo: '#5a3a1c', mid: '#9a6532', hi: '#c98d4a', glint: '#f0c27a' };
+  dither(g, x - 16, 52, 32, 50, C.light, (px, py) => 0.16 - Math.hypot(px - x, (py - 78) * 0.8) / 22 * 0.16); // spotlight
+  // plinth + plate
+  rect(g, x - 10, 102, 20, 3, C.wood4); rect(g, x - 9, 105, 18, 19, C.wood); rect(g, x - 9, 105, 2, 19, C.wood2);
+  rect(g, x + 7, 105, 2, 19, C.wood3); rect(g, x - 10, 124, 20, 3, C.wood5);
+  rect(g, x - 7, 110, 14, 7, C.goldLo); rect(g, x - 6, 111, 12, 5, C.gold);
+  text(g, 'ALI', x - 5, 111, C.plaqueInk);
+  // figure
+  rect(g, x - 5, 100, 4, 2, B.lo); rect(g, x + 1, 100, 4, 2, B.lo); // feet
+  rect(g, x - 4, 92, 3, 8, B.mid); rect(g, x + 1, 92, 3, 8, B.mid); rect(g, x - 4, 92, 1, 8, B.hi); // legs
+  rect(g, x - 5, 87, 10, 5, B.lo); rect(g, x - 5, 87, 10, 1, B.hi); // trunks + waistband
+  rect(g, x - 5, 77, 10, 10, B.mid); rect(g, x - 5, 77, 2, 10, B.hi); rect(g, x - 1, 80, 1, 5, B.lo); // torso
+  rect(g, x - 1, 75, 2, 2, B.mid); // neck
+  rect(g, x - 3, 68, 6, 7, B.mid); rect(g, x - 3, 68, 6, 2, B.lo); rect(g, x - 3, 70, 1, 4, B.hi); // head
+  rect(g, x - 7, 78, 2, 6, B.mid); rect(g, x - 8, 84, 4, 4, B.hi); rect(g, x - 8, 87, 4, 1, B.lo); // left arm, glove down
+  rect(g, x + 5, 74, 2, 5, B.mid); rect(g, x + 6, 67, 2, 7, B.mid); // raised right arm
+  rect(g, x + 5, 62, 5, 5, B.mid); rect(g, x + 5, 62, 2, 2, B.glint); rect(g, x + 5, 66, 5, 1, B.lo); // glove up
+  rect(g, x - 2, 71, 1, 1, B.glint); rect(g, x - 4, 79, 1, 2, B.glint);
 }
 
 function drawBench(g, x) {
@@ -344,7 +357,8 @@ export function buildRoom(exhibits) {
   drawDoor(g, 12, 'OFF-DESK\nMUSEUM', C.amber);
   drawPlant(g, 104);
 
-  const props = [(x) => { drawWindow(g, x, rand, true); }, (x) => drawBust(g, x), (x) => { drawWindow(g, x, rand, false); drawPlant(g, x); }, (x) => drawBench(g, x)];
+  const statues = [];
+  const props = [(x) => { drawWindow(g, x, rand, true); }, (x) => { drawAliStatue(g, x); statues.push(x); }, (x) => { drawWindow(g, x, rand, false); drawPlant(g, x); }, (x) => drawBench(g, x)];
   const frames = exhibits.map((ex, i) => {
     const fx = frameX(i);
     if (i < exhibits.length - 1) props[i % props.length](fx + SPACING / 2);
@@ -354,7 +368,7 @@ export function buildRoom(exhibits) {
     drawStanchions(g, fx);
     return { x: fx, plaque };
   });
-  return { room, g, frames, width: W };
+  return { room, g, frames, statues, width: W };
 }
 
 // ---------- dynamic layer ----------

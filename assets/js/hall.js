@@ -4,13 +4,14 @@
 // Keyboard works only while the hall has focus; touch uses the pad or a tap on the scene.
 import {
   H, FEET_Y, buildRoom, drawPhoto, drawHighlight, drawDust, drawBubble, drawName, drawShadow, dither,
-} from './hall-art.js?v=20261211d';
-import { drawLaunchBay, drawHangingSuit, drawShipStanding } from './hall-bay.js?v=20261211d';
-import { buildSpace, launchShip, stepShip, nearestBody, renderSpace } from './hall-space.js?v=20261211d';
-import { makeSprites } from './hall-sprite.js?v=20261211d';
+} from './hall-art.js?v=20261211f';
+import { drawLaunchBay, drawHangingSuit, drawShipStanding } from './hall-bay.js?v=20261211f';
+import { buildSpace, launchShip, stepShip, nearestBody, renderSpace } from './hall-space.js?v=20261211f';
+import { makeSprites } from './hall-sprite.js?v=20261211f';
 
 const SPEED = 70;            // art px per second
-const RANGE = { frame: 34, locker: 14, ship: 22 };
+const RANGE = { frame: 34, statue: 14, locker: 14, ship: 22 };
+const ALI_QUOTE = '“Float like a butterfly, sting like a bee.” Muhammad Ali. Boxing: I competed as an amateur.';
 const JUMP_V = 120;          // art px/s
 const GRAVITY = 420;         // art px/s²
 const WALK_FPS = 9;
@@ -102,10 +103,10 @@ function initHall(root) {
   const exhibits = readExhibits();
   if (!viewport || !view || exhibits.length === 0) return;
 
-  const { room, g: roomG, frames: geo, width } = buildRoom(exhibits);
+  const { room, g: roomG, frames: geo, statues, width } = buildRoom(exhibits);
   const frames = exhibits.map((ex, i) => ({ ...ex, ...geo[i] }));
   const bay = drawLaunchBay(roomG, frames[frames.length - 1].x, width);
-  const items = [...frames, { kind: 'locker', x: bay.locker, title: 'Suit locker' }, { kind: 'ship', x: bay.ship, title: 'NOMAD' }];
+  const items = [...frames, ...statues.map((x) => ({ kind: 'statue', x, title: 'Muhammad Ali' })), { kind: 'locker', x: bay.locker, title: 'Suit locker' }, { kind: 'ship', x: bay.ship, title: 'NOMAD' }];
   frames.forEach((f) => {
     const paintPhoto = () => drawPhoto(roomG, f.x, f.img, f.focus);
     if (f.img.complete && f.img.naturalWidth) paintPhoto();
@@ -163,6 +164,7 @@ function initHall(root) {
     }
     if (!near) { setAction('Look', false); say(suit ? 'Spacesuit on. The ship is at the end of the hall.' : 'Walk to a frame.'); return; }
     if (near.kind === 'frame') { setAction('Look', true); say('In front of: ', { b: near.title }); return; }
+    if (near.kind === 'statue') { setAction('Look', true); say('A bronze statuette of ', { b: 'Muhammad Ali' }, '. Press Enter to read the plate.'); return; }
     if (near.kind === 'locker') {
       setAction(suit ? 'Suit off' : 'Suit up', true);
       say({ b: 'Suit locker' }, suit ? '. Press Enter to take the spacesuit off.' : '. Press Enter to put the spacesuit on.');
@@ -201,6 +203,7 @@ function initHall(root) {
       return;
     }
     if (near.kind === 'frame' && dialog) openFrame(near);
+    else if (near.kind === 'statue') say(ALI_QUOTE);
     else if (near.kind === 'locker') { state = { ...state, suit: !suit }; announce(); }
     else if (near.kind === 'ship' && suit) launch();
   };
@@ -215,7 +218,7 @@ function initHall(root) {
   const museumCam = (x) => Math.round(Math.min(Math.max(0, width - view.width), Math.max(0, x - view.width / 2)));
 
   const bubbleFor = (near, suit) => {
-    if (near.kind === 'frame') return 'LOOK!';
+    if (near.kind === 'frame' || near.kind === 'statue') return 'LOOK!';
     if (near.kind === 'locker') return suit ? 'SUIT OFF' : 'SUIT UP!';
     return suit ? 'BOARD!' : 'NEED SUIT';
   };
