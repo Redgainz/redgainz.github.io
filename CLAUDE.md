@@ -8,7 +8,7 @@ Static site: two pages — `index.html` (CV, thesis, projects, experience, conta
 
 ## Content rules
 - English, factual, sourced from the CV and project READMEs. Never invent results; simulated or backtest results must say so.
-- Desk tools built on employer data stay "Private · demo on request"; no screenshots of internal data.
+- Desk tools built on employer data are labelled "Private" (no "demo" unless a demo really exists); never name the employer in a project row; no screenshots of internal data.
 - No phone number on the page.
 
 ## Accessibility (WCAG 2.2 AA)

@@ -199,17 +199,6 @@ function drawDoor(g, x, label, signColor) {
   lines.forEach((l, i) => text(g, l, x + 17 - Math.floor(textWidth(l) / 2), 22 + i * 6 - (lines.length === 1 ? -2 : 0), signColor));
 }
 
-function drawKiosk(g, x) { // a market terminal on a stand
-  rect(g, x + 8, 104, 4, 22, '#2a3038'); rect(g, x + 2, 124, 16, 3, '#2a3038');
-  rect(g, x, 84, 20, 20, C.ink); rect(g, x + 1, 85, 18, 15, '#0f1a14');
-  const bars = [6, 9, 7, 11, 10, 13, 12];
-  bars.forEach((h, i) => {
-    const up = i === 0 || h >= bars[i - 1];
-    rect(g, x + 2 + i * 2 + i, 99 - h, 2, Math.max(2, Math.floor(h / 2)), up ? '#5fd39a' : '#e0645a');
-  });
-  text(g, 'MKT', x + 2, 101, C.amber);
-}
-
 function drawWindow(g, x, rand, moon) {
   rect(g, x - 13, 25, 26, 48, C.wood3); rect(g, x - 12, 26, 24, 46, C.wood4);
   const sky = ['#0c1428', '#0f1a33', '#142446', '#1b2f57'];
@@ -353,7 +342,6 @@ export function buildRoom(exhibits) {
   drawFloor(g, W, rand);
 
   drawDoor(g, 12, 'OFF-DESK\nMUSEUM', C.amber);
-  drawKiosk(g, 62);
   drawPlant(g, 104);
 
   const props = [(x) => { drawWindow(g, x, rand, true); }, (x) => drawBust(g, x), (x) => { drawWindow(g, x, rand, false); drawPlant(g, x); }, (x) => drawBench(g, x)];
