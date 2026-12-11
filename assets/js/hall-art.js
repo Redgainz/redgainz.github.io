@@ -6,17 +6,17 @@ export const FLOOR_Y = 111;           // first floor row
 export const FEET_Y = 127;            // avatar baseline
 export const SPACING = 140;           // between frame centres
 const START = 170;                    // entrance zone before the first frame
-const END = 150;                      // exit zone after the last frame
+const END = 330;                      // launch bay after the last frame (see hall-bay.js)
 const FRAME = { w: 72, h: 56, top: 19, border: 4, mat: 2 };
 const PIC = { w: FRAME.w - 2 * (FRAME.border + FRAME.mat), h: FRAME.h - 2 * (FRAME.border + FRAME.mat) };
 const PLAQUE_Y = 78;
-const RAIL_Y = 95;                    // chair rail between wallpaper and wainscot
+export const RAIL_Y = 95;                    // chair rail between wallpaper and wainscot
 const PLAQUE_CHARS = 20;
 
 export const worldWidth = (n) => START + (n - 1) * SPACING + END;
 export const frameX = (i) => START + i * SPACING;
 
-const C = {
+export const C = {
   ink: '#0b0d10', ceil: '#0e1115', ceil2: '#161a20',
   cream: '#e3d3a8', cream2: '#cdb98d', cream3: '#a8956b', cream4: '#6e6248',
   wall: '#1d3b3f', wall2: '#24484c', wall3: '#2c565a', wallDark: '#183235',
@@ -29,9 +29,9 @@ const C = {
 
 // ---------- small helpers ----------
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
-const bayer = (x, y) => BAYER[(y & 3) * 4 + (x & 3)];
+export const bayer = (x, y) => BAYER[(y & 3) * 4 + (x & 3)];
 
-function rng(seed) {
+export function rng(seed) {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
@@ -42,10 +42,10 @@ function rng(seed) {
   };
 }
 
-const rect = (g, x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+export const rect = (g, x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
 
 // Dithered fill: alpha(x, y) in 0..1 decides per pixel against the Bayer matrix.
-function dither(g, x0, y0, w, h, c, alpha) {
+export function dither(g, x0, y0, w, h, c, alpha) {
   g.fillStyle = c;
   for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) {
     if (alpha(x, y) > bayer(x, y)) g.fillRect(x, y, 1, 1);
@@ -226,7 +226,7 @@ function drawWindow(g, x, rand, moon) {
   rect(g, x - 14, 72, 28, 2, C.cream2); rect(g, x - 14, 74, 28, 1, C.cream4);
 }
 
-function drawPlant(g, x) {
+export function drawPlant(g, x) {
   const leaves = ['#23502c', '#2f6b3a', '#3f8a4a'];
   [[0, 92, 2], [-5, 96, 1], [5, 95, 1], [-8, 101, 0], [8, 100, 0], [-3, 99, 2], [3, 103, 1], [0, 105, 0]].forEach(([dx, y, c]) => {
     rect(g, x + dx - 3, y, 6, 4, leaves[c]); rect(g, x + dx - 2, y - 1, 4, 1, leaves[c]);
@@ -355,7 +355,6 @@ export function buildRoom(exhibits) {
   drawDoor(g, 12, 'OFF-DESK\nMUSEUM', C.amber);
   drawKiosk(g, 62);
   drawPlant(g, 104);
-  drawDoor(g, W - 48, 'EXIT', '#5fd39a');
 
   const props = [(x) => { drawWindow(g, x, rand, true); }, (x) => drawBust(g, x), (x) => { drawWindow(g, x, rand, false); drawPlant(g, x); }, (x) => drawBench(g, x)];
   const frames = exhibits.map((ex, i) => {

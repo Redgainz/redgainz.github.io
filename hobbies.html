@@ -72,14 +72,19 @@
 
         <section class="hall" hidden aria-labelledby="hall-title">
           <h2 id="hall-title" class="visually-hidden">The hall: walk past the photos</h2>
-          <p class="hall__help m">
+          <p class="hall__help m" data-mode="museum">
             <span><kbd>←</kbd> <kbd>→</kbd> or <kbd>Q</kbd> <kbd>D</kbd> walk</span>
             <span><kbd>↑</kbd> or <kbd>Space</kbd> jump</span>
-            <span><kbd>Enter</kbd> or <kbd>E</kbd> look closer</span>
+            <span><kbd>Enter</kbd> or <kbd>E</kbd> look · suit up · board</span>
             <span>Touch: hold ◀ ▶ or tap the floor</span>
           </p>
+          <p class="hall__help m" data-mode="space" hidden>
+            <span><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>Z</kbd> <kbd>Q</kbd> <kbd>S</kbd> <kbd>D</kbd> fly</span>
+            <span><kbd>Enter</kbd> or <kbd>E</kbd> scan · dock at the station</span>
+            <span>Touch: hold the arrows or tap where to fly</span>
+          </p>
           <div class="hall__viewport" tabindex="0" role="group" aria-roledescription="interactive gallery"
-               aria-label="Hall. Use the arrow keys to walk, Enter to look at the photo in front of you." aria-describedby="hall-now">
+               aria-label="Hall. Use the arrow keys to walk, Enter to look at the photo in front of you. At the end of the hall, suit up and board the ship." aria-describedby="hall-now">
             <p class="hall__start m" aria-hidden="true">Click or tap the hall to play</p>
             <canvas class="hall__canvas" aria-hidden="true"></canvas>
           </div>
@@ -87,7 +92,8 @@
             <p class="hall__now m" id="hall-now" aria-live="polite">Walk to a frame.</p>
             <div class="hall__pad" role="group" aria-label="Hall controls">
               <button type="button" data-dir="-1" aria-label="Walk left">◀</button>
-              <button type="button" class="jump" aria-label="Jump">▲</button>
+              <button type="button" data-dir="up" aria-label="Jump or fly up">▲</button>
+              <button type="button" data-dir="down" aria-label="Fly down" hidden>▼</button>
               <button type="button" class="look">Look</button>
               <button type="button" data-dir="1" aria-label="Walk right">▶</button>
             </div>

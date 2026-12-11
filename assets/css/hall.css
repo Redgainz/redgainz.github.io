@@ -60,7 +60,7 @@
 .hall__dialog form { margin-top: 1rem; }
 
 /* Once the hall runs, the hobby cards are only its data source (they stay visible without JS). */
-.interests[hidden] { display: none; }
+.interests[hidden], .hall__help[hidden], .hall__pad button[hidden] { display: none; }
 .hall ~ .also { margin-top: 2.5rem; }
 
 @media (prefers-reduced-motion: reduce) {

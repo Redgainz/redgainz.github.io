@@ -5,6 +5,8 @@ const PALETTE = {
   k: '#0b0d10', g: '#3a424d', h: '#2a1d14', H: '#4a3322', s: '#d9a37e', S: '#b07d5c', e: '#0b0d10',
   r: '#8a4f3a', m: '#ffb547', w: '#eef1f5', n: '#22304a', N: '#34486b', d: '#172033', t: '#ffb547',
   T: '#c9851f', p: '#1f2a3d', q: '#141b27', b: '#07090c',
+  // spacesuit
+  W: '#eef1f5', G: '#c3c9d2', V: '#1c2a3d', v: '#7cc7ff', o: '#3a424d', a: '#ffb547',
 };
 
 const HEAD = [
@@ -87,8 +89,43 @@ function flip(src) {
 const head = (blink) => HEAD.map((row, i) => (blink && BLINK[i]) || row);
 const build = (legs, blink = false) => paint([...head(blink), ...BODY, ...legs]);
 
-// Frames: 0 idle, 1 stride A, 2 passing, 3 stride B, 4 blink.
+const SUIT_HEAD = [
+  '....kkkkkkkk....',
+  '...kWWWWWWWWk...',
+  '..kWWWWWWWWWWk..',
+  '.kWWWVVVVVVVWWk.',
+  '.kWWVVvvVVVVVWk.',
+  '.kWWVvVVVsssVWk.',
+  '.kWWVVVVssesVWk.',
+  '.kWWVVVVssssVWk.',
+  '.kWWWVVVVVVVWWk.',
+  '.kGWWWWWWWWWWGk.',
+  '..kGWWWWWWWWGk..',
+  '...kkGGGGGGkk...',
+  '....kGGGGGGGk...',
+];
+const SUIT_BODY = [
+  '....kWWaaWWWk...',
+  '...kWWWaaWWWWk..',
+  '..kWWWWaaWWWWWk.',
+  '..kWWGWaaWGWWWk.',
+  '.kGWWWWaaWWWWWGk',
+  '.kGWWWWaaWWWWWGk',
+  '.kGWWWWWWWWWWWGk',
+  '.kGWWooooooWWWGk',
+  '.koGWWWWWWWWWGok',
+  '.kokGGGGGGGGGkok',
+  '...kkWWWWWWkk...',
+];
+const suitLegs = (legs) => legs.map((row) => row.replace(/[pqb]/g, (c) => ({ p: 'W', q: 'G', b: 'o' })[c]));
+const buildSuit = (legs) => paint([...SUIT_HEAD, ...SUIT_BODY, ...suitLegs(legs)]);
+
+// Frames: 0 idle, 1 stride A, 2 passing, 3 stride B, 4 blink (the suit has no blink: visor).
 export function makeSprites() {
   const right = [build(LEGS_IDLE), build(LEGS_STRIDE), build(LEGS_IDLE), build(LEGS_STRIDE_B), build(LEGS_IDLE, true)];
-  return { right, left: right.map(flip), width: 16, height: HEAD.length + BODY.length + LEGS_IDLE.length };
+  const suit = [buildSuit(LEGS_IDLE), buildSuit(LEGS_STRIDE), buildSuit(LEGS_IDLE), buildSuit(LEGS_STRIDE_B), buildSuit(LEGS_IDLE)];
+  return {
+    right, left: right.map(flip), suitRight: suit, suitLeft: suit.map(flip),
+    width: 16, height: HEAD.length + BODY.length + LEGS_IDLE.length,
+  };
 }

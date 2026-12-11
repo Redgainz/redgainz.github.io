@@ -19,6 +19,33 @@ mkdirSync('tools/out', { recursive: true });
 
 const failures = [];
 
+// End of the hall: suit up at the locker, board the ship, fly in space, dock back.
+async function checkLaunch(page, vp, tag) {
+  const ds = () => vp.evaluate((el) => ({ ...el.dataset }));
+  const holdUntil = async (key, pred, max) => {
+    await page.keyboard.down(key);
+    const t0 = Date.now();
+    while (Date.now() - t0 < max && !pred(await ds())) await page.waitForTimeout(50);
+    await page.keyboard.up(key);
+    return pred(await ds());
+  };
+  if (!(await holdUntil('ArrowRight', (d) => d.near === 'locker', 15000))) { failures.push(`${tag}: never reached the suit locker`); return; }
+  await page.keyboard.press('Enter');
+  if ((await ds()).suit !== 'on') failures.push(`${tag}: Enter at the locker did not put the suit on`);
+  if (!(await holdUntil('ArrowRight', (d) => d.near === 'ship', 6000))) { failures.push(`${tag}: never reached the ship`); return; }
+  await page.keyboard.press('Enter');
+  try {
+    await page.waitForFunction(() => document.querySelector('.hall__viewport').dataset.mode === 'space', null, { timeout: 6000 });
+  } catch { failures.push(`${tag}: boarding did not launch into space`); return; }
+  await page.waitForTimeout(300);
+  await vp.screenshot({ path: 'tools/out/hall-space-1440.png', animations: 'disabled' });
+  if (!(await holdUntil('ArrowLeft', (d) => d.near === 'station', 4000))) { failures.push(`${tag}: station not reachable`); return; }
+  await page.waitForTimeout(400);
+  await page.keyboard.press('Enter');
+  if ((await ds()).mode !== 'museum') failures.push(`${tag}: docking did not return to the museum`);
+  console.log(`${tag}: suit on, launched, docked back`);
+}
+
 // The hall: the avatar walks with the keyboard, a frame gets announced, Enter opens the close-up.
 async function checkHall(page, width) {
   const tag = `hall @${width}`;
@@ -46,6 +73,7 @@ async function checkHall(page, width) {
   const back = await page.evaluate(() => document.activeElement?.classList.contains('hall__viewport'));
   if (!back) failures.push(`${tag}: focus did not return to the hall after closing`);
   await vp.screenshot({ path: `tools/out/hall-${width}.png`, animations: 'disabled' });
+  if (width === 1440) await checkLaunch(page, vp, tag);
   console.log(`${tag}: walked ${Math.round(x1 - x0)} art px, "${now}"`);
 }
 const browser = await chromium.launch({ executablePath: CHROME });
